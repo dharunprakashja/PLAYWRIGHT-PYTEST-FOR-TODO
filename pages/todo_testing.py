@@ -1,0 +1,32 @@
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_example(page: Page) -> None:
+    page.goto("http://localhost:5000/")
+    page.get_by_role("button", name="Add Category").click()
+    page.get_by_role("textbox", name="New Category").click()
+    page.get_by_role("textbox", name="New Category").fill("WORK")
+    page.get_by_role("button", name="Add Category").click()
+    page.get_by_role("button", name="Add Task").click()
+    page.get_by_role("textbox", name="Task name").click()
+    page.get_by_role("textbox", name="Task name").fill("COMPLETE PHASE 6")
+    page.get_by_role("button", name="Add Task").click()
+    page.locator("select[name=\"priority\"]").select_option("Medium")
+    page.get_by_role("button", name="Add Task").click()
+    page.locator("select[name=\"category\"]").select_option("WORK")
+    page.get_by_role("button", name="Add Task").click()
+    page.get_by_role("link", name="Edit").click()
+    page.get_by_role("textbox").click()
+    page.get_by_role("textbox").fill("COMPLETE PHASE 6 AS SOON AS POSSIBLE")
+    page.locator("select[name=\"priority\"]").select_option("high")
+    page.get_by_role("button", name="Save").click()
+    page.get_by_role("checkbox").check()
+    page.goto("http://localhost:5000/")
+    page.get_by_role("link", name="Delete", exact=True).click()
+    page.get_by_role("textbox", name="Task name").click()
+    page.get_by_role("textbox", name="Task name").fill("PHASE 6")
+    page.locator("select[name=\"priority\"]").select_option("high")
+    page.locator("select[name=\"category\"]").select_option("WORK")
+    page.get_by_role("button", name="Add Task").click()
+    page.get_by_role("link", name="Delete Category").click()
